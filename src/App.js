@@ -1,24 +1,29 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import './App.css';
 import Input from './component/Input';
-
 
 const App = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
+  const onHandleUsername = useCallback((txt) => {
+    setUsername(txt.target.value);
+  }, []);
+
+  const onHandlePassword = useCallback((txt) => {
+    setPassword(txt.target.value);
+  }, []);
+
   return (
     <div className="App">
-      <header className="App-header">
+      
         <h1>Learn React Js</h1>
 
         <Input
           name="username" 
-          placeholder='Enter username' 
+          placeholder='Enter username'
           value={username}
-          onChange={(txt) => {
-            setUsername(txt.target.value);
-          }}
+          onChange={onHandleUsername}
         />
 
         <Input
@@ -26,12 +31,8 @@ const App = () => {
           placeholder='Enter password' 
           type="password"
           value={password}
-          onChange={(txt) => {
-            setPassword(txt.target.value);
-          }}
+          onChange={onHandlePassword}
         />
-
-      </header>
     </div>
   );
 }
