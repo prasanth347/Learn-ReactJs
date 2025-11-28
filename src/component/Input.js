@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { memo } from 'react';
 
 const Input = ({name, placeholder, value, onChange, type="text"}) => {
-    console.log('my input')
+    console.log('input rendering');
+    
     return <input
         name={name}
         style={{ padding: 10, margin: 10, borderRadius: 10 }}
         placeholder={placeholder}
-        value={value}
         type={type}
+        value={value}
         onChange={onChange}
     />
 }
 
-export default Input;
+export default memo(Input);
